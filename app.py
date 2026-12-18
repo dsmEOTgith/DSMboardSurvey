@@ -445,7 +445,7 @@ def priority_display(priority, language):
 def render_survey():
     # Language selector is outside the form so the whole questionnaire changes immediately.
     language = st.radio(
-        "Survey language / የመጠይቁ ቋንቋ",
+        "Survey language / የመጠይቅ ቋንቋ",
         ["English", "አማርኛ"],
         horizontal=True,
         key="survey_language_choice",
