@@ -227,7 +227,7 @@ SURVEY_UI = {
     "English": {
         "church_name": "⛪ Houston Debre Selam Medhane Alem EOT Church",
         "title": "Church Member Questionnaire Survey",
-        "language_label": "Survey language / የመጠይቁ ቋንቋ",
+        "language_label": "Survey language / የመጠይቅ ቋንቋ",
         "intro": "This survey is anonymous. Please answer honestly. For any question you do not know enough about, choose N/A.",
         "background": "Optional background information",
         "tenure_q": "How long have you been a member?",
