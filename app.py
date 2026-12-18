@@ -140,6 +140,7 @@ PRIORITIES = [
     "Communication with members",
     "Financial transparency",
     "Fundraising",
+    "Building of our new church",
     "Church property improvement",
     "Social and fellowship activities",
     "Community outreach",
@@ -156,6 +157,7 @@ AM_PRIORITIES = {
     "Communication with members": "ከአባላት ጋር ግንኙነት",
     "Financial transparency": "የፋይናንስ ግልጽነት",
     "Fundraising": "ገቢ ማሰባሰብ",
+    "Building of our new church": "አዲሱ የቤተ ክርስቲያናችን ግንባታ"
     "Church property improvement": "የቤተ ክርስቲያን ንብረት ማሻሻያ",
     "Social and fellowship activities": "ማኅበራዊና የኅብረት ተግባራት",
     "Community outreach": "የማኅበረሰብ አገልግሎት",
