@@ -80,7 +80,7 @@ SECTIONS = {
         "The New Church Building Committee effectively manages construction progress, provides regular updates to the congregation, maintains financial transparency, manages permits and approvals, explains significant design changes, and responsibly handles contracts and related project matters."
     ],
     "Audio Visual and Website Committee": [
-        "The Audio Visual and Website Committee effectively manages and maintains the church's sound system, televisions, projectors, worship-service presentations, and website, providing reliable technical support and accurate, up-to-date online information."
+        "The Audio Visual and Website Committee effectively manages and maintains the church's sound system, televisions, security cameras, projectors, worship-service presentations, and website, providing reliable technical support and accurate, up-to-date online information."
     ],
     "Overall Church Administration": [
         "Overall, Church leadership and committees work together effectively, transparently, and responsibly to serve the spiritual, administrative, financial, and community needs of the congregation."
