@@ -13,16 +13,30 @@ st.set_page_config(
 )
 
 # -----------------------------
-# Global styling
+# Global styling — DSM high-contrast light interface
+# Clearly visible radio choices, dropdowns, entry fields, and focus rings.
 # -----------------------------
 st.markdown(
     """
     <style>
-    html, body, [class*="css"]  {
+    :root {
+        --dsm-ink: #14263B;
+        --dsm-accent: #075A9E;
+        --dsm-border: #61758E;
+        --dsm-surface: #FFFFFF;
+        --dsm-select: #E6F2FF;
+    }
+
+    /* Clear, readable typography throughout all three app pages. */
+    html, body, [class*="css"], .stApp {
         font-size: 18px;
     }
-    .stApp {
-        font-size: 18px;
+    .stApp, [data-testid="stAppViewContainer"] {
+        background-color: #F6F9FD !important;
+        color: var(--dsm-ink) !important;
+    }
+    [data-testid="stSidebar"] {
+        background-color: #EAF1F9 !important;
     }
     .stMarkdown, .stText, .stCaption, .stAlert, .stRadio, .stSelectbox,
     .stMultiSelect, .stTextInput, .stTextArea, .stCheckbox, .stButton,
@@ -31,14 +45,173 @@ st.markdown(
         font-size: 18px !important;
         line-height: 1.55 !important;
     }
-    h1 { font-size: 2.25rem !important; }
-    h2 { font-size: 1.85rem !important; }
-    h3 { font-size: 1.45rem !important; }
+    [data-testid="stWidgetLabel"] p,
+    [data-testid="stWidgetLabel"] label,
+    label[data-testid="stWidgetLabel"] {
+        color: var(--dsm-ink) !important;
+        font-weight: 650 !important;
+    }
+    h1 { font-size: 2.25rem !important; color: #133455 !important; }
+    h2 { font-size: 1.85rem !important; color: #133455 !important; }
+    h3 { font-size: 1.45rem !important; color: #133455 !important; }
     [data-testid="stMetricLabel"] { font-size: 17px !important; }
     [data-testid="stMetricValue"] { font-size: 2rem !important; }
     button p { font-size: 18px !important; }
     [data-testid="stDataFrame"] { font-size: 17px !important; }
-    .stExpander summary p { font-size: 19px !important; font-weight: 650 !important; }
+
+    /* Radio selections: each response has a distinct bordered card.
+       :has(input:checked) highlights the chosen response in blue. */
+    [data-testid="stRadio"] [role="radiogroup"] > label {
+        background: var(--dsm-surface) !important;
+        border: 2px solid #8397AC !important;
+        border-radius: 10px !important;
+        padding: 8px 12px !important;
+        margin: 4px 5px 5px 0 !important;
+        min-height: 46px !important;
+        box-shadow: 0 1px 3px rgba(16, 40, 65, 0.10) !important;
+        transition: background-color .12s, border-color .12s, box-shadow .12s;
+    }
+    [data-testid="stRadio"] [role="radiogroup"] > label:hover {
+        border-color: #17649F !important;
+        background: #F0F7FF !important;
+    }
+    [data-testid="stRadio"] [role="radiogroup"] > label:has(input:checked),
+    [data-testid="stRadio"] [role="radiogroup"] > label:has([aria-checked="true"]) {
+        background: var(--dsm-select) !important;
+        border-color: #075A9E !important;
+        box-shadow: inset 0 0 0 1px #075A9E, 0 2px 5px rgba(7,90,158,.12) !important;
+    }
+    [data-testid="stRadio"] [role="radiogroup"] > label p,
+    [data-testid="stRadio"] [role="radiogroup"] > label span {
+        color: var(--dsm-ink) !important;
+        font-size: 17px !important;
+        font-weight: 550 !important;
+    }
+    [data-testid="stRadio"] input[type="radio"] {
+        accent-color: var(--dsm-accent) !important;
+        width: 19px !important;
+        height: 19px !important;
+    }
+
+    /* Dropdown and multi-select controls. */
+    [data-testid="stSelectbox"] [data-baseweb="select"] > div,
+    [data-testid="stMultiSelect"] [data-baseweb="select"] > div {
+        background-color: #FFFFFF !important;
+        color: var(--dsm-ink) !important;
+        border: 2px solid var(--dsm-border) !important;
+        border-radius: 10px !important;
+        min-height: 52px !important;
+        box-shadow: 0 1px 4px rgba(16,40,65,.12) !important;
+    }
+    [data-testid="stSelectbox"] [data-baseweb="select"]:focus-within > div,
+    [data-testid="stMultiSelect"] [data-baseweb="select"]:focus-within > div {
+        border-color: var(--dsm-accent) !important;
+        box-shadow: 0 0 0 3px rgba(7,90,158,.20) !important;
+    }
+    [data-testid="stSelectbox"] [data-baseweb="select"] *,
+    [data-testid="stMultiSelect"] [data-baseweb="select"] * {
+        color: var(--dsm-ink) !important;
+        font-size: 17px !important;
+    }
+    [data-baseweb="popover"] [role="listbox"] {
+        background-color: #FFFFFF !important;
+        border: 2px solid var(--dsm-border) !important;
+        border-radius: 10px !important;
+        box-shadow: 0 6px 20px rgba(16,40,65,.18) !important;
+    }
+    [data-baseweb="popover"] [role="option"] {
+        color: var(--dsm-ink) !important;
+        font-size: 17px !important;
+        min-height: 41px !important;
+    }
+    [data-baseweb="popover"] [role="option"]:hover {
+        background: #E6F2FF !important;
+    }
+
+    /* Single-line and multiline text entry, including admin login. */
+    [data-testid="stTextInput"] [data-baseweb="input"],
+    [data-testid="stTextArea"] [data-baseweb="textarea"] {
+        background: #FFFFFF !important;
+        border: 2px solid var(--dsm-border) !important;
+        border-radius: 10px !important;
+        box-shadow: 0 1px 4px rgba(16,40,65,.12) !important;
+    }
+    [data-testid="stTextInput"] [data-baseweb="input"]:focus-within,
+    [data-testid="stTextArea"] [data-baseweb="textarea"]:focus-within {
+        border-color: var(--dsm-accent) !important;
+        box-shadow: 0 0 0 3px rgba(7,90,158,.20) !important;
+    }
+    [data-testid="stTextInput"] input,
+    [data-testid="stTextArea"] textarea {
+        color: var(--dsm-ink) !important;
+        -webkit-text-fill-color: var(--dsm-ink) !important;
+        background: #FFFFFF !important;
+        font-size: 18px !important;
+        line-height: 1.5 !important;
+        caret-color: #075A9E !important;
+    }
+    [data-testid="stTextInput"] input {
+        min-height: 49px !important;
+    }
+    [data-testid="stTextArea"] textarea {
+        min-height: 100px !important;
+    }
+    [data-testid="stTextInput"] input::placeholder,
+    [data-testid="stTextArea"] textarea::placeholder {
+        color: #61758E !important;
+        -webkit-text-fill-color: #61758E !important;
+        opacity: 1 !important;
+    }
+
+    /* The confirmation checkbox is visible even on very white screens. */
+    [data-testid="stCheckbox"] label {
+        background: #FFFFFF !important;
+        border: 2px solid #8397AC !important;
+        border-radius: 10px !important;
+        padding: 9px 13px !important;
+    }
+    [data-testid="stCheckbox"] input[type="checkbox"] {
+        accent-color: var(--dsm-accent) !important;
+    }
+
+    /* Clear expander borders help group committee questions. */
+    [data-testid="stExpander"] details {
+        background: #FFFFFF !important;
+        border: 1.5px solid #879BAF !important;
+        border-radius: 11px !important;
+        margin-bottom: 8px !important;
+    }
+    [data-testid="stExpander"] summary p {
+        font-size: 19px !important;
+        font-weight: 700 !important;
+        color: #133455 !important;
+    }
+    [data-testid="stForm"] {
+        border: 1.5px solid #B7C7D7 !important;
+        border-radius: 12px !important;
+        background: #FAFCFF !important;
+    }
+    [data-testid="stButton"] button,
+    [data-testid="stFormSubmitButton"] button,
+    [data-testid="stDownloadButton"] button {
+        border: 2px solid #0B5C9E !important;
+        border-radius: 10px !important;
+        min-height: 46px !important;
+        font-weight: 700 !important;
+    }
+    [data-testid="stButton"] button:focus-visible,
+    [data-testid="stFormSubmitButton"] button:focus-visible,
+    [data-testid="stDownloadButton"] button:focus-visible {
+        outline: 3px solid #145FA5 !important;
+        outline-offset: 3px !important;
+    }
+
+    /* More visible focus indicator for keyboard and accessibility users. */
+    [data-testid="stRadio"] label:focus-within,
+    [data-testid="stCheckbox"] label:focus-within {
+        outline: 3px solid rgba(7,90,158,.42) !important;
+        outline-offset: 2px !important;
+    }
     </style>
     """,
     unsafe_allow_html=True,
@@ -80,7 +253,7 @@ SECTIONS = {
         "The New Church Building Committee effectively manages construction progress, provides regular updates to the congregation, maintains financial transparency, manages permits and approvals, explains significant design changes, and responsibly handles contracts and related project matters."
     ],
     "Audio Visual and Website Committee": [
-        "The Audio Visual and Website Committee effectively manages and maintains the church's sound system, televisions, security cameras, projectors, worship-service presentations, and website, providing reliable technical support and accurate, up-to-date online information."
+        "The Audio Visual and Website Committee effectively manages and maintains the church's sound system, televisions, projectors, worship-service presentations, and website, providing reliable technical support and accurate, up-to-date online information."
     ],
     "Overall Church Administration": [
         "Overall, Church leadership and committees work together effectively, transparently, and responsibly to serve the spiritual, administrative, financial, and community needs of the congregation."
@@ -140,7 +313,6 @@ PRIORITIES = [
     "Communication with members",
     "Financial transparency",
     "Fundraising",
-    "Building of our new church",
     "Church property improvement",
     "Social and fellowship activities",
     "Community outreach",
@@ -157,7 +329,6 @@ AM_PRIORITIES = {
     "Communication with members": "ከአባላት ጋር ግንኙነት",
     "Financial transparency": "የፋይናንስ ግልጽነት",
     "Fundraising": "ገቢ ማሰባሰብ",
-    "Building of our new church": "አዲሱ የቤተ ክርስቲያናችን ግንባታ",
     "Church property improvement": "የቤተ ክርስቲያን ንብረት ማሻሻያ",
     "Social and fellowship activities": "ማኅበራዊና የኅብረት ተግባራት",
     "Community outreach": "የማኅበረሰብ አገልግሎት",
@@ -229,7 +400,7 @@ SURVEY_UI = {
     "English": {
         "church_name": "⛪ Houston Debre Selam Medhane Alem EOT Church",
         "title": "Church Member Questionnaire Survey",
-        "language_label": "Survey language / የመጠይቅ ቋንቋ",
+        "language_label": "Survey language / የመጠይቁ ቋንቋ",
         "intro": "This survey is anonymous. Please answer honestly. For any question you do not know enough about, choose N/A.",
         "background": "Optional background information",
         "tenure_q": "How long have you been a member?",
@@ -256,7 +427,7 @@ SURVEY_UI = {
     "አማርኛ": {
         "church_name": "⛪ ሂዩስተን ደብረ ሰላም መድኃኔ ዓለም የኢትዮጵያ ኦርቶዶክስ ተዋሕዶ ቤተ ክርስቲያን",
         "title": "የቤተ ክርስቲያን አባላት መጠይቅ",
-        "language_label": "Survey language / የመጠይቅ ቋንቋ",
+        "language_label": "Survey language / የመጠይቁ ቋንቋ",
         "intro": "ይህ መጠይቅ ስም ሳይጠይቅ የሚሰበሰብ ሲሆን መልሶችዎ በሚስጥር ይጠበቃሉ። እባክዎ በቅንነት ይመልሱ። ስለ አንድ ጥያቄ በቂ መረጃ ከሌለዎት N/A ይምረጡ።",
         "background": "አማራጭ አጠቃላይ መረጃ",
         "tenure_q": "ለምን ያህል ጊዜ የቤተ ክርስቲያኑ አባል ሆነዋል?",
@@ -445,7 +616,7 @@ def priority_display(priority, language):
 def render_survey():
     # Language selector is outside the form so the whole questionnaire changes immediately.
     language = st.radio(
-        "Survey language / የመጠይቅ ቋንቋ",
+        "Survey language / የመጠይቁ ቋንቋ",
         ["English", "አማርኛ"],
         horizontal=True,
         key="survey_language_choice",
