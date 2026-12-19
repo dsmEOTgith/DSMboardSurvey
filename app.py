@@ -945,7 +945,6 @@ def render_about():
         - 1–5 rating scale plus N/A
         - Up to three member priorities
         - Open-ended feedback
-        - SQLite database storage
         - Password-protected admin dashboard
         - Section averages and rating distributions
         - Priority ranking
