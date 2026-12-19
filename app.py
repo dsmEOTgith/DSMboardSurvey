@@ -400,7 +400,7 @@ SURVEY_UI = {
     "English": {
         "church_name": "⛪ Houston Debre Selam Medhane Alem EOT Church",
         "title": "Church Member Questionnaire Survey",
-        "language_label": "Survey language / የመጠይቁ ቋንቋ",
+        "language_label": "Survey language / የመጠይ ቋንቋ",
         "intro": "This survey is anonymous. Please answer honestly. For any question you do not know enough about, choose N/A.",
         "background": "Optional background information",
         "tenure_q": "How long have you been a member?",
@@ -427,7 +427,7 @@ SURVEY_UI = {
     "አማርኛ": {
         "church_name": "⛪ ሂዩስተን ደብረ ሰላም መድኃኔ ዓለም የኢትዮጵያ ኦርቶዶክስ ተዋሕዶ ቤተ ክርስቲያን",
         "title": "የቤተ ክርስቲያን አባላት መጠይቅ",
-        "language_label": "Survey language / የመጠይቁ ቋንቋ",
+        "language_label": "Survey language / የመጠይቅ ቋንቋ",
         "intro": "ይህ መጠይቅ ስም ሳይጠይቅ የሚሰበሰብ ሲሆን መልሶችዎ በሚስጥር ይጠበቃሉ። እባክዎ በቅንነት ይመልሱ። ስለ አንድ ጥያቄ በቂ መረጃ ከሌለዎት N/A ይምረጡ።",
         "background": "አማራጭ አጠቃላይ መረጃ",
         "tenure_q": "ለምን ያህል ጊዜ የቤተ ክርስቲያኑ አባል ሆነዋል?",
@@ -616,7 +616,7 @@ def priority_display(priority, language):
 def render_survey():
     # Language selector is outside the form so the whole questionnaire changes immediately.
     language = st.radio(
-        "Survey language / የመጠይቁ ቋንቋ",
+        "Survey language / የመጠይቅ ቋንቋ",
         ["English", "አማርኛ"],
         horizontal=True,
         key="survey_language_choice",
